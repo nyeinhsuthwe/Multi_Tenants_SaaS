@@ -1,4 +1,5 @@
 import { ArrowUpRight, Sparkles } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -24,11 +25,15 @@ export function HomePage() {
           One unified system for platform admins, tenant operators, and customers.
         </p>
         <div className="flex flex-wrap gap-3">
-          <Button className="gap-2">
-            Open platform
-            <ArrowUpRight className="h-4 w-4" />
+          <Button className="gap-2" asChild>
+            <Link to="/onboarding/tenant">
+              Register as tenant
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </Button>
-          <Button variant="outline">See tenants</Button>
+          <Button variant="outline" asChild>
+            <Link to="/register">Register as customer</Link>
+          </Button>
         </div>
       </section>
 

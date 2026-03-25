@@ -17,14 +17,14 @@ export function OverviewPage() {
           <p className="text-sm uppercase tracking-[0.3em] text-slate-500">
             Company overview
           </p>
-          <h2 className="text-3xl font-semibold text-slate-900">
+          <h2 className="text-3xl font-semibold text-white">
             Restaurant performance at a glance
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-slate-400">
             Track menu sales, staff readiness, and delivery flow.
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2 rounded-xl bg-cyan-400 text-slate-950 hover:bg-cyan-300">
           Download report
           <ArrowUpRight className="h-4 w-4" />
         </Button>
@@ -32,17 +32,17 @@ export function OverviewPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         {tiles.map((tile) => (
-          <Card key={tile.title} className="border-slate-200/70">
+          <Card key={tile.title} className="rounded-2xl border border-white/10 bg-white/5">
             <CardHeader>
-              <CardTitle className="text-sm font-medium text-slate-500">
+              <CardTitle className="text-sm font-medium text-slate-400">
                 {tile.title}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              <div className="text-2xl font-semibold text-slate-900">
+              <div className="text-2xl font-semibold text-white">
                 {tile.value}
               </div>
-              <div className="flex items-center gap-2 text-sm text-emerald-600">
+              <div className="flex items-center gap-2 text-sm text-emerald-300">
                 <TrendingUp className="h-4 w-4" />
                 {tile.change} this week
               </div>
@@ -51,9 +51,9 @@ export function OverviewPage() {
         ))}
       </div>
 
-      <Card className="border-slate-200/70">
+      <Card className="rounded-2xl border border-white/10 bg-white/5">
         <CardHeader>
-          <CardTitle className="text-lg">Priority focus</CardTitle>
+          <CardTitle className="text-lg text-white">Priority focus</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3">
           {[
@@ -63,7 +63,7 @@ export function OverviewPage() {
           ].map((item) => (
             <div
               key={item}
-              className="rounded-xl border border-slate-200/70 bg-slate-50 px-4 py-3 text-sm text-slate-600"
+              className="rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm text-slate-300"
             >
               {item}
             </div>

@@ -8,37 +8,11 @@ import {
 } from '@/features/platform-admin/components/NotificationsPanel'
 import { PlatformSidebar } from '@/features/platform-admin/components/PlatformSidebar'
 import { PlatformTopbar } from '@/features/platform-admin/components/PlatformTopbar'
+import { getNotifications, saveNotifications } from '@/lib/notificationDb'
 import { cn } from '@/lib/utils'
 
-const initialNotifications: NotificationItem[] = [
-  {
-    id: 'n-1',
-    title: 'New tenant approved',
-    description: 'Golden Spoon activated on Growth plan.',
-    time: '2m ago',
-    type: 'success',
-    unread: true,
-  },
-  {
-    id: 'n-2',
-    title: 'Payment failed',
-    description: 'River Bento billing failed for March.',
-    time: '8m ago',
-    type: 'alert',
-    unread: true,
-  },
-  {
-    id: 'n-3',
-    title: 'Order spike',
-    description: 'Lotus Kitchen exceeded 50 orders/hour.',
-    time: '12m ago',
-    type: 'info',
-    unread: false,
-  },
-]
-
 export function PlatformLayout() {
-  const [notifications, setNotifications] = useState(initialNotifications)
+  const [notifications, setNotifications] = useState<NotificationItem[]>(() => getNotifications())
   const [panelOpen, setPanelOpen] = useState(true)
   const [commandOpen, setCommandOpen] = useState(false)
 
@@ -96,12 +70,18 @@ export function PlatformLayout() {
           notifications={notifications}
           onClose={() => setPanelOpen(false)}
           onMarkAll={() =>
-            setNotifications((items) =>
-              items.map((item) => ({ ...item, unread: false })),
-            )
+            setNotifications((items) => {
+              const updated = items.map((item) => ({ ...item, unread: false }))
+              saveNotifications(updated)
+              return updated
+            })
           }
           onDismiss={(id) =>
-            setNotifications((items) => items.filter((item) => item.id !== id))
+            setNotifications((items) => {
+              const updated = items.filter((item) => item.id !== id)
+              saveNotifications(updated)
+              return updated
+            })
           }
         />
       </div>

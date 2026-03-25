@@ -1,6 +1,7 @@
 import { Bell, Search } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import { SignOutButton } from '@/components/auth/SignOutButton'
 
 type PlatformTopbarProps = {
   onToggleNotifications: () => void
@@ -27,6 +28,11 @@ export function PlatformTopbar({
       </button>
 
       <div className="flex items-center gap-3">
+        <SignOutButton
+          size="sm"
+          variant="ghost"
+          className="border border-white/10 bg-white/5 text-slate-200"
+        />
         <Button
           variant="ghost"
           size="icon"

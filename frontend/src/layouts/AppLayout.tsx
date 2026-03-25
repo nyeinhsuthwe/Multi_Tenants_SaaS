@@ -1,6 +1,8 @@
 import { Link, NavLink, Outlet } from 'react-router-dom'
 
 import { Button } from '@/components/ui/button'
+import { SignOutButton } from '@/components/auth/SignOutButton'
+import { useAuthStore } from '@/stores/useAuthStore'
 
 const navItems = [
   { label: 'Platform', to: '/dashboard' },
@@ -9,6 +11,7 @@ const navItems = [
 ]
 
 export function AppLayout() {
+  const user = useAuthStore((state) => state.user)
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(15,23,42,0.08),_rgba(255,255,255,1)_60%)] text-foreground">
       <header className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur">
@@ -35,10 +38,16 @@ export function AppLayout() {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" asChild>
-              <Link to="/login">Sign in</Link>
+            {user ? (
+              <SignOutButton size="sm" variant="ghost" />
+            ) : (
+              <Button variant="ghost" size="sm" asChild>
+                <Link to="/login">Sign in</Link>
+              </Button>
+            )}
+            <Button size="sm" asChild>
+              <Link to="/register">Register</Link>
             </Button>
-            <Button size="sm">Request demo</Button>
           </div>
         </div>
       </header>
